@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Laiba ??</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  padding: 30px;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.cartoon {
+  font-size: 90px;
+  animation: bounce 2s infinite;
+}
+
+.heart-btn {
+  font-size: 60px;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+.gift {
+  font-size: 80px;
+  cursor: pointer;
+  animation: shake 1.5s infinite;
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  background: white;
+  color: #ff4d6d;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#countdown {
+  font-size: 2rem;
+  margin-top: 20px;
+}
+
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 24px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(5deg); }
+  50% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="screen active" id="s1">
+  <div class="cartoon">??</div>
+  <h1>Hey Laiba ??</h1>
+  <p>I made this New Year surprise just for you ?</p>
+  <button onclick="next(1)">Start ??</button>
+</div>
+
+<div class="screen" id="s2">
+  <h1>Tap the Heart ??</h1>
+  <div class="heart-btn" onclick="document.getElementById('msg').style.display='block'">??</div>
+  <p id="msg" style="display:none;margin-top:20px;">You are my favorite blessing ??</p>
+  <button onclick="next(2)">Next ??</button>
+</div>
+
+<div class="screen" id="s3">
+  <div class="cartoon">???</div>
+  <h1>Countdown to New Year</h1>
+  <div id="countdown">Loading...</div>
+  <button onclick="next(3)">Almost There ??</button>
+</div>
+
+<div class="screen" id="s4">
+  <h1>Open Your Gift ??</h1>
+  <div class="gift" onclick="openGift()">??</div>
+  <p id="giftMsg" style="display:none;margin-top:20px;">
+    Happy New Year Laiba ??<br>
+    I want every new year with you.
+  </p>
+</div>
+
+<script>
+function next(n) {
+  document.getElementById('s'+n).classList.remove('active');
+  document.getElementById('s'+(n+1)).classList.add('active');
+}
+
+function openGift() {
+  document.querySelector('.gift').innerText = '??';
+  document.getElementById('giftMsg').style.display = 'block';
+}
+
+// Countdown
+const target = new Date(new Date().getFullYear()+1,0,1);
+setInterval(()=>{
+  const now = new Date();
+  const diff = target-now;
+  const h = Math.floor(diff/1000/60/60);
+  const m = Math.floor((diff/1000/60)%60);
+  const s = Math.floor((diff/1000)%60);
+  document.getElementById('countdown').innerText = `${h}h ${m}m ${s}s`;
+},1000);
+
+// Floating hearts
+const hearts = document.getElementById('hearts');
+setInterval(()=>{
+  const h = document.createElement('div');
+  h.className='heart';
+  h.innerText='??';
+  h.style.left=Math.random()*100+'vw';
+  hearts.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
